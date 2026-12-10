@@ -4,25 +4,24 @@ import {
   Compass,
   Copy,
   Globe,
+  Lock,
   Moon,
   Search,
   Sun,
   X,
 } from 'lucide-react';
 
-/**
- * CommandPalette
- * Ctrl+K / Cmd+K 로 열리는 개발자/엔지니어 감성 빠른 탐색 팔레트
- */
 export default function CommandPalette({
   isOpen,
   onClose,
   navItems,
   paletteText,
+  lang = 'ko',
   theme,
   onToggleTheme,
   onToggleLang,
   onCopyEmail,
+  onOpenPrivateMode,
 }) {
   const [query, setQuery] = useState('');
   const inputRef = useRef(null);
@@ -90,13 +89,37 @@ export default function CommandPalette({
           onClose();
         },
       },
+      {
+        id: 'act-admin',
+        group: paletteText.groups.actions,
+        label:
+          lang === 'ko'
+            ? 'Private 관리자 편집 모드 (/admin)'
+            : 'Private Admin Edit Mode (/admin)',
+        icon: Lock,
+        run: () => {
+          onOpenPrivateMode?.();
+          onClose();
+        },
+      },
     ];
 
     const all = [...navCmds, ...actionCmds];
     const q = query.trim().toLowerCase();
     if (!q) return all;
     return all.filter((cmd) => cmd.label.toLowerCase().includes(q));
-  }, [navItems, paletteText, theme, query, onToggleLang, onToggleTheme, onCopyEmail, onClose]);
+  }, [
+    navItems,
+    paletteText,
+    lang,
+    theme,
+    query,
+    onToggleLang,
+    onToggleTheme,
+    onCopyEmail,
+    onOpenPrivateMode,
+    onClose,
+  ]);
 
   if (!isOpen) return null;
 

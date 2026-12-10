@@ -8,6 +8,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           three: ['three'],
+          firebase: ['firebase/app', 'firebase/auth', 'firebase/firestore'],
         },
       },
     },

@@ -1,0 +1,117 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following data structure:
+//
+// Collection: portfolio
+// Document ID: main (singleton document at /portfolio/main)
+// Fields:
+//   - ko: map (required, <= 50 top-level keys) - Korean portfolio content object
+//   - en: map (required, <= 50 top-level keys) - English portfolio content object
+//   - shared: map (required, <= 50 top-level keys) - Shared contact, social, and quote metadata object
+//   - updatedAt: timestamp (required) - Last update server/Firestore timestamp
+//   - updatedBy: string (required, immutable owner email constant 'hyun077818@gmail.com') - Verified owner email
+//
+// Access Control Summary:
+//   - Public visitors can fetch (/portfolio/main) via single-document `get` only.
+//   - Collection `list` queries on /portfolio are denied.
+//   - Only the authenticated, email-verified owner ('hyun077818@gmail.com') can `create` or `update` /portfolio/main,
+//     subject to strict schema and type validation on both operations.
+//   - Deletion of /portfolio/main is strictly prohibited (`allow delete: if false`).
+//   - All other collections, documents, and subcollections default to deny.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the requester is the verified portfolio owner
+    function isVerifiedPortfolioOwner() {
+      return isAuthenticated() &&
+             'email_verified' in request.auth.token &&
+             request.auth.token.email_verified == true &&
+             'email' in request.auth.token &&
+             request.auth.token.email == 'hyun077818@gmail.com';
+    }
+
+    // Validate that all required fields exist on the resulting document
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the resulting document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate string field type and character length bounds
+    function validStringLength(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+             request.resource.data[field].size() >= minLen &&
+             request.resource.data[field].size() <= maxLen;
+    }
+
+    // Validate map type and bound top-level key count to mitigate oversized map payloads
+    function isBoundedMap(mapData, maxKeys) {
+      return mapData is map &&
+             mapData.size() <= maxKeys;
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidPortfolioDoc(data) {
+      let allowedFields = ['ko', 'en', 'shared', 'updatedAt', 'updatedBy'];
+      return hasRequiredFields(allowedFields) &&
+             hasOnlyAllowedFields(allowedFields) &&
+             isBoundedMap(data.ko, 50) &&
+             isBoundedMap(data.en, 50) &&
+             isBoundedMap(data.shared, 50) &&
+             data.updatedAt is timestamp &&
+             validStringLength('updatedBy', 1, 100) &&
+             data.updatedBy == 'hyun077818@gmail.com' &&
+             data.updatedBy == request.auth.token.email;
+    }
+
+    // ===============================================================
+    // Collection & Document Rules
+    // ===============================================================
+
+    // Singleton portfolio CMS content document
+    match /portfolio/main {
+      // Allow public single-document reads via getDoc(doc(db, 'portfolio', 'main'))
+      allow get: if true;
+
+      // Disallow collection listing / enumeration
+      allow list: if false;
+
+      // Allow owner-only creation and updates with full schema validation on both paths
+      allow create: if isVerifiedPortfolioOwner() &&
+                       isValidPortfolioDoc(request.resource.data);
+
+      allow update: if isVerifiedPortfolioOwner() &&
+                       isValidPortfolioDoc(request.resource.data);
+
+      // Prevent accidental or malicious deletion of the live portfolio document
+      allow delete: if false;
+    }
+
+    // Default deny for all other paths in the database
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

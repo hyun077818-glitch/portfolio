@@ -15,10 +15,19 @@ npm install
 npm run dev
 ```
 
-## 내용 수정 방법
-1. `src/data/portfolioData.js` 파일을 엽니다.
-2. **GitHub 링크 연결**: `sharedData.socials.githubUrl`에 본인 GitHub 프로필 주소(예: `'https://github.com/아이디'`)를 입력하면 즉시 외부 링크로 활성화됩니다.
-3. **새 프로젝트 추가**: `portfolioData.ko.projects.items`와 `portfolioData.en.projects.items` 배열에 새 객체를 추가하면 자동으로 카드와 상세 모달이 생성됩니다. (`filterTypes` 배열에 일반 프로젝트는 `[]`, 출품작은 `['exhibited']`, 수상작은 `['awarded']`, 출품 및 수상작은 `['exhibited', 'awarded']`를 지정하면 상단 소형 필터와 자동 연동됩니다.)
+## 내용 수정 방법 (웹에서 바로 수정 — Private 편집 모드)
+코드를 직접 고칠 필요 없이 웹 브라우저에서 바로 수정하고 Public 사이트에 실시간 반영할 수 있습니다.
+
+1. 사이트 주소 뒤에 **`/admin`** 을 붙여 접속하거나(예: `http://localhost:5173/admin`), 화면에서 **`Ctrl + Shift + E`** (또는 `Ctrl + K` → `Private 관리자 편집 모드`)를 누릅니다.
+2. 상단 관리자 바에서 **[Google 계정으로 로그인]** 을 눌러 지정된 관리자 계정(**`hyun077818@gmail.com`**)으로 로그인합니다. *(다른 계정은 로그인 및 DB 저장이 차단됩니다.)*
+3. 똑같이 생긴 화면 위에서 바로 편집합니다:
+   - **텍스트 인라인 수정**: 제목, 소개글, 전공 설명, 이력 등 원하는 글자를 클릭해 그 자리에서 바로 수정
+   - **취미 / 과목 / 기술 태그 관리**: 각 항목의 `+ 추가` 버튼으로 새 태그를 넣고 `×` 버튼으로 삭제
+   - **새 프로젝트 등록**: 프로젝트 섹션의 **`+ 새 프로젝트 직접 추가하기`** 점선 블록을 클릭하면 프로젝트 작성 창이 열리며, `전체` / `출품작` / `수상작` 분류와 상세 내용을 채워 즉시 카드를 생성
+   - **한/영 전환 편집**: 상단 `KO / EN` 버튼으로 언어를 바꿔 영문 페이지도 동일하게 편집 가능
+4. 상단 바의 **[Public에 바로 저장]** 버튼을 누르면 Cloud Firestore에 저장되어 모든 방문자의 Public 화면에 즉시(0.1초 내) 실시간 반영됩니다.
+
+> **Vercel 등 외부 도메인 배포 시 최초 1회 설정**: 배포된 도메인(예: `my-portfolio.vercel.app`)에서 Google 로그인을 사용하려면 [Firebase Console → Authentication → Settings → 승인된 도메인](https://console.firebase.google.com/project/altdiego-portfolio/authentication/settings)에 해당 도메인(`https://` 제외 도메인명만)을 한 줄 추가해 주세요. (`localhost`는 기본 등록되어 있어 로컬에서는 바로 작동합니다.)
 
 ## Vercel 배포 방법
 1. 이 폴더를 GitHub 저장소에 Push합니다.

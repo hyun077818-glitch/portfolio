@@ -1,11 +1,26 @@
 import { ArrowDownRight, Cpu, Sparkles } from 'lucide-react';
 import HeroCanvas from './HeroCanvas';
+import EditableText from './EditableText';
 import { sharedData } from '../data/portfolioData';
 
-export default function Hero({ hero, theme }) {
+export default function Hero({ hero, shared, theme, isEditing = false, onUpdateHero }) {
   const scrollTo = (id) => {
+    if (isEditing) return;
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const acronyms = shared?.refAcronym || sharedData.refAcronym;
+
+  const updateField = (key, val) => {
+    if (!onUpdateHero) return;
+    onUpdateHero({ ...hero, [key]: val });
+  };
+
+  const updateMajor = (idx, key, val) => {
+    if (!onUpdateHero) return;
+    const nextMajors = hero.majors.map((m, i) => (i === idx ? { ...m, [key]: val } : m));
+    onUpdateHero({ ...hero, majors: nextMajors });
   };
 
   return (
@@ -17,42 +32,101 @@ export default function Hero({ hero, theme }) {
         <div className="hero-text-col">
           <div className="hero-badge">
             <Cpu size={14} />
-            <span>{hero.badge}</span>
+            <EditableText
+              isEditing={isEditing}
+              value={hero.badge}
+              onChange={(v) => updateField('badge', v)}
+            />
           </div>
 
-          <p className="hero-greeting">{hero.greeting}</p>
+          <EditableText
+            tag="p"
+            className="hero-greeting"
+            isEditing={isEditing}
+            value={hero.greeting}
+            onChange={(v) => updateField('greeting', v)}
+          />
 
           <h1 className="hero-title">
-            <span className="hero-name-primary">{hero.name}</span>
+            <EditableText
+              tag="span"
+              className="hero-name-primary"
+              isEditing={isEditing}
+              value={hero.name}
+              onChange={(v) => updateField('name', v)}
+            />
             {hero.englishName && (
-              <span className="hero-name-secondary">{hero.englishName}</span>
+              <EditableText
+                tag="span"
+                className="hero-name-secondary"
+                isEditing={isEditing}
+                value={hero.englishName}
+                onChange={(v) => updateField('englishName', v)}
+              />
             )}
           </h1>
 
-          <p className="hero-affiliation">{hero.affiliation}</p>
+          <EditableText
+            tag="p"
+            className="hero-affiliation"
+            isEditing={isEditing}
+            value={hero.affiliation}
+            onChange={(v) => updateField('affiliation', v)}
+          />
 
           <div className="hero-majors-grid">
-            {hero.majors.map((m) => (
-              <div key={m.name} className="hero-major-chip">
-                <span className="major-chip-type">{m.type}</span>
-                <strong className="major-chip-name">{m.name}</strong>
+            {hero.majors.map((m, idx) => (
+              <div key={idx} className="hero-major-chip">
+                <EditableText
+                  tag="span"
+                  className="major-chip-type"
+                  isEditing={isEditing}
+                  value={m.type}
+                  onChange={(v) => updateMajor(idx, 'type', v)}
+                />
+                <EditableText
+                  tag="strong"
+                  className="major-chip-name"
+                  isEditing={isEditing}
+                  value={m.name}
+                  onChange={(v) => updateMajor(idx, 'name', v)}
+                />
               </div>
             ))}
           </div>
 
-          <p className="hero-summary">{hero.summary}</p>
+          <EditableText
+            tag="p"
+            className="hero-summary"
+            isEditing={isEditing}
+            multiline
+            value={hero.summary}
+            onChange={(v) => updateField('summary', v)}
+          />
 
           <div className="hero-ref-banner" aria-label="REF Motto">
             <div className="ref-letters">
-              {sharedData.refAcronym.map((item) => (
+              {acronyms.map((item) => (
                 <span key={item.letter} className="ref-letter-pill" title={item.word}>
                   {item.letter}
                 </span>
               ))}
             </div>
             <div className="ref-texts">
-              <p className="ref-ko">{hero.mottoKo}</p>
-              <p className="ref-en">{hero.mottoEn}</p>
+              <EditableText
+                tag="p"
+                className="ref-ko"
+                isEditing={isEditing}
+                value={hero.mottoKo}
+                onChange={(v) => updateField('mottoKo', v)}
+              />
+              <EditableText
+                tag="p"
+                className="ref-en"
+                isEditing={isEditing}
+                value={hero.mottoEn}
+                onChange={(v) => updateField('mottoEn', v)}
+              />
             </div>
           </div>
 
@@ -62,7 +136,11 @@ export default function Hero({ hero, theme }) {
               className="btn-primary"
               onClick={() => scrollTo('projects')}
             >
-              <span>{hero.ctaPrimary}</span>
+              <EditableText
+                isEditing={isEditing}
+                value={hero.ctaPrimary}
+                onChange={(v) => updateField('ctaPrimary', v)}
+              />
               <ArrowDownRight size={17} />
             </button>
             <button
@@ -70,7 +148,11 @@ export default function Hero({ hero, theme }) {
               className="btn-secondary"
               onClick={() => scrollTo('contact')}
             >
-              <span>{hero.ctaSecondary}</span>
+              <EditableText
+                isEditing={isEditing}
+                value={hero.ctaSecondary}
+                onChange={(v) => updateField('ctaSecondary', v)}
+              />
             </button>
           </div>
 
