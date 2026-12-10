@@ -1,4 +1,4 @@
-import { Compass, GraduationCap, Quote, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Compass, GraduationCap, Quote, ShieldCheck, Sparkles } from 'lucide-react';
 import { sharedData } from '../data/portfolioData';
 
 export default function About({ about }) {
@@ -75,13 +75,34 @@ export default function About({ about }) {
             <p className="card-desc">{about.majorsCard.desc}</p>
 
             <div className="academic-items">
-              {about.majorsCard.items.map((item) => (
-                <div key={item.name} className="academic-item">
-                  <span className="academic-badge">{item.badge}</span>
-                  <h4 className="academic-name">{item.name}</h4>
-                  <p className="academic-detail">{item.detail}</p>
-                </div>
-              ))}
+              {about.majorsCard.items.map((item) => {
+                const inner = (
+                  <>
+                    <div className="academic-item-top">
+                      <span className="academic-badge">{item.badge}</span>
+                      {item.url && <ArrowUpRight size={15} className="academic-link-icon" />}
+                    </div>
+                    <h4 className="academic-name">{item.name}</h4>
+                    <p className="academic-detail">{item.detail}</p>
+                  </>
+                );
+
+                return item.url ? (
+                  <a
+                    key={item.name}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="academic-item academic-item-link"
+                  >
+                    {inner}
+                  </a>
+                ) : (
+                  <div key={item.name} className="academic-item">
+                    {inner}
+                  </div>
+                );
+              })}
             </div>
           </article>
 

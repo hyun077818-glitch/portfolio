@@ -110,16 +110,19 @@ export const portfolioData = {
             badge: '1학년 소속',
             name: '소프트웨어·AI계열',
             detail: '프로그래밍·정보과학·AI 공통 기초를 다지고 진로에 맞춰 세부 전공 트랙을 설계하는 교육과정',
+            url: 'https://www.hallym.ac.kr/hallym/1002/subview.do',
           },
           {
             badge: '주전공',
             name: '스마트IoT전공',
             detail: '센서·임베디드 시스템 설계와 IoT 유무선 통신·네트워크·보안 트랙을 아우르는 공학 교육과정',
+            url: 'https://sw.hallym.ac.kr/sw/3144/subview.do',
           },
           {
             badge: '복수전공',
             name: '디지털인문예술전공',
             detail: '인문학적 통찰에 AI·디지털인문학, 미래융합디자인, 문화예술콘텐츠 트랙을 결합한 융합 교육과정',
+            url: 'https://www.hallym.ac.kr/future/3544/subview.do',
           },
         ],
       },
@@ -297,6 +300,9 @@ export const portfolioData = {
           detail:
             '2학년 진급 전공 확정 — 주전공: 스마트IoT전공 / 복수전공: 디지털인문예술전공',
           tags: ['파이썬프로그래밍', 'AI프로젝트입문-융합(JS)', '창의코딩-모두의자바', '생성형AI와 지역문화데이터'],
+          links: [
+            { label: '한림대 홈페이지', url: 'https://www.hallym.ac.kr' },
+          ],
         },
         {
           period: '고등학교 졸업',
@@ -304,7 +310,10 @@ export const portfolioData = {
           place: '강원도 삼척',
           detail:
             '인문계 고등학교 환경에서 쌍방향 공동교육과정을 직접 신청해 프로그래밍(C), 컴퓨터시스템일반, 인공지능수학을 이수. 공학 기초 과학 이수(물리학 II 97 · 화학 II 81).',
-          tags: ['프로그래밍(C)', '컴퓨터시스템일반', '인공지능수학', '물리학 II (97)'],
+          tags: ['프로그래밍(C)', '컴퓨터시스템일반', '인공지능수학', '물리학 II', '화학 II'],
+          links: [
+            { label: '삼일고 홈페이지', url: 'https://samilgo.gwe.hs.kr/main.do' },
+          ],
         },
         {
           period: '초 · 중학교',
@@ -313,6 +322,11 @@ export const portfolioData = {
           detail:
             '초5 아두이노·초6 엔트리 경험으로 코딩 입문 후, 중2 후반부터 아두이노·3D 모델링 융합 학원에서 하드웨어 기초를 다짐.',
           tags: ['Arduino 입문', '3D 모델링 입문'],
+          links: [
+            { label: '현화초', url: 'https://hyunhwa-e.goept.kr/hyunhwa-e/main.do' },
+            { label: '정라초', url: 'https://jeongra.gwe.es.kr/main.do' },
+            { label: '삼일중', url: 'https://samilm.gwe.ms.kr/main.do' },
+          ],
         },
       ],
       activitiesList: [
@@ -396,24 +410,34 @@ export const portfolioData = {
       sectionTag: '05 / INSPIRATION SHELF',
       title: '생각의 기준이 되는 책과 시',
       subtitle: '코드를 대하는 태도, AI 시대의 시야, 그리고 내면의 균형을 잡아주는 작품들입니다.',
+      bookLinkHint: '교보문고 도서 페이지',
+      poemModalHint: '시 전문 보기',
+      poemWhyTitle: '이 시가 좋은 이유',
+      closeModal: '닫기',
       items: [
         {
           type: 'BOOK · SOFTWARE CRAFT',
           title: '클린 코드',
           creator: 'Robert C. Martin',
           note: '돌아가는 코드를 넘어, 읽히고 책임질 수 있는 깔끔한 구조를 고민하게 해준 책.',
+          purchaseUrl: 'https://product.kyobobook.co.kr/detail/S000001032980',
         },
         {
           type: 'BOOK · AI INSIGHT',
           title: '박태웅의 AI 강의 2025',
           creator: '박태웅',
           note: '생성형 AI의 흐름을 입체적으로 이해하고 실제 데이터 분석에 적극 활용하게 만든 이정표.',
+          purchaseUrl: 'https://product.kyobobook.co.kr/detail/S000214298857',
         },
         {
           type: 'POEM · REFLECTION',
           title: '침묵',
           creator: '나태주',
-          note: '시를 쓰고 읽는 취미 속에서 가장 아끼는 시. 바쁜 일상 속 차분한 성찰의 여백.',
+          note: '화려하거나 특출난 말 없이 솔직하게 감정을 담아내어, 어려운 순간에 담백한 위로가 더 큰 도움이 될 수 있음을 느끼게 해준 시.',
+          poemText:
+            '힘든 때는\n아무 일도 할 일이 없을 때\n\n힘든 때는\n아무 곳도 갈 곳이 없을 때\n\n다시 힘든 때는\n아무도 만날 사람이 없을 때\n\n정말로 힘든 때는 너에게조차\n아무 말도 할 말이 없을 때',
+          reflection:
+            '어려운 순간에 담백한 위로가 더 큰 도움이 될 수 있음을 느끼게 해준 시입니다. 화려하거나 특출난 말 없이 솔직하게 감정을 담아내는 점이 좋아 아끼는 작품입니다.',
         },
       ],
     },
@@ -535,16 +559,19 @@ export const portfolioData = {
             badge: 'Freshman Division',
             name: 'Division of Software & AI',
             detail: 'Common SW, computing, and AI foundations in freshman year, followed by flexible major track design',
+            url: 'https://www.hallym.ac.kr/hallym/1002/subview.do',
           },
           {
             badge: 'Primary Major',
             name: 'Smart IoT',
             detail: 'Engineering curriculum spanning Embedded H/W·S/W Systems and IoT Communication & Security tracks',
+            url: 'https://sw.hallym.ac.kr/sw/3144/subview.do',
           },
           {
             badge: 'Double Major',
             name: 'DIGITAL ARTS & HUMANITIES',
             detail: 'Interdisciplinary curriculum uniting humanistic insight with AI Digital Humanities, Design, and Media tracks',
+            url: 'https://www.hallym.ac.kr/future/3544/subview.do',
           },
         ],
       },
@@ -721,6 +748,9 @@ export const portfolioData = {
             'Creative Coding: Java',
             'Generative AI & Local Cultural Data',
           ],
+          links: [
+            { label: 'Hallym Univ.', url: 'https://www.hallym.ac.kr' },
+          ],
         },
         {
           period: 'High School Graduate',
@@ -728,7 +758,10 @@ export const portfolioData = {
           place: 'Samcheok, Gangwon',
           detail:
             'Proactively enrolled in inter-school joint computing courses: Programming (C), Computer Systems, and AI Mathematics. Strong science foundation (Physics II: 97 · Chemistry II: 81).',
-          tags: ['Programming (C)', 'Computer Systems', 'AI Mathematics', 'Physics II (97)'],
+          tags: ['Programming (C)', 'Computer Systems', 'AI Mathematics', 'Physics II', 'Chemistry II'],
+          links: [
+            { label: 'Samil High', url: 'https://samilgo.gwe.hs.kr/main.do' },
+          ],
         },
         {
           period: 'Elementary & Middle School',
@@ -737,6 +770,11 @@ export const portfolioData = {
           detail:
             'Sparked interest through Arduino & Entry classes, then trained in C++ hardware and 3D modeling from late 8th grade.',
           tags: ['Early Arduino', '3D Modeling Foundation'],
+          links: [
+            { label: 'Hyeonhwa Elem.', url: 'https://hyunhwa-e.goept.kr/hyunhwa-e/main.do' },
+            { label: 'Jeongna Elem.', url: 'https://jeongra.gwe.es.kr/main.do' },
+            { label: 'Samil Middle', url: 'https://samilm.gwe.ms.kr/main.do' },
+          ],
         },
       ],
       activitiesList: [
@@ -820,24 +858,34 @@ export const portfolioData = {
       sectionTag: '05 / INSPIRATION SHELF',
       title: 'Books & Poetry That Shape My Perspective',
       subtitle: 'Works informing how I write code, approach AI, and keep a grounded inner rhythm.',
+      bookLinkHint: 'View on Kyobo Book',
+      poemModalHint: 'Read Full Poem',
+      poemWhyTitle: 'Why This Poem Resonates',
+      closeModal: 'Close',
       items: [
         {
           type: 'BOOK · SOFTWARE CRAFT',
           title: 'Clean Code',
           creator: 'Robert C. Martin',
           note: 'Taught me to care not just about code that runs, but code built with clarity and responsibility.',
+          purchaseUrl: 'https://product.kyobobook.co.kr/detail/S000001032980',
         },
         {
           type: 'BOOK · AI INSIGHT',
           title: 'AI Lectures 2025 (박태웅의 AI 강의 2025)',
           creator: 'Tae-woong Park',
           note: 'Expanded my understanding of generative AI and how to apply it rigorously to real data.',
+          purchaseUrl: 'https://product.kyobobook.co.kr/detail/S000214298857',
         },
         {
           type: 'POEM · REFLECTION',
           title: 'Silence (침묵)',
           creator: 'Na Tae-joo (나태주)',
-          note: 'A favorite poem from my love of reading and writing poetry—offering quiet stillness amid busy days.',
+          note: 'With honest emotion and no ornate words, this poem showed me how understated comfort can mean the most in difficult times.',
+          poemText:
+            '힘든 때는\n아무 일도 할 일이 없을 때\n\n힘든 때는\n아무 곳도 갈 곳이 없을 때\n\n다시 힘든 때는\n아무도 만날 사람이 없을 때\n\n정말로 힘든 때는 너에게조차\n아무 말도 할 말이 없을 때',
+          reflection:
+            'This poem made me feel how plain, understated comfort can offer greater strength in difficult moments—capturing honest emotion without flashy or elaborate words.',
         },
       ],
     },

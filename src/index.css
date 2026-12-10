@@ -721,10 +721,45 @@ code,
 }
 
 .academic-item {
+  display: block;
   padding: 0.9rem 1rem;
   border-radius: 12px;
   background: var(--bg-chip-neutral);
   border: 1px solid var(--border-subtle);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.academic-item-link:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-chip);
+  transform: translateY(-2px);
+}
+
+.academic-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.academic-item-top .academic-badge {
+  margin-bottom: 0;
+}
+
+.academic-link-icon {
+  color: var(--text-muted);
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.academic-item-link:hover .academic-link-icon {
+  color: var(--accent);
+  transform: translate(2px, -2px);
 }
 
 .academic-badge {
@@ -1220,6 +1255,56 @@ code,
   color: var(--text-secondary);
 }
 
+.timeline-edu-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.35rem;
+}
+
+.timeline-edu-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.timeline-edu-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.edu-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.46rem 0.82rem;
+  border-radius: 10px;
+  background: var(--bg-chip-neutral);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.18s ease;
+}
+
+.edu-link-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-chip);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
 .certs-roadmap-grid {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -1284,6 +1369,40 @@ code,
   flex-direction: column;
 }
 
+.shelf-poem-btn {
+  width: 100%;
+  text-align: left;
+}
+
+.shelf-interactive-card {
+  cursor: pointer;
+}
+
+.shelf-interactive-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+
+.shelf-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.shelf-action-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.shelf-interactive-card:hover .shelf-action-icon {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
 .shelf-title {
   font-size: 1.18rem;
   font-weight: 700;
@@ -1300,6 +1419,46 @@ code,
   font-size: 0.91rem;
   color: var(--text-secondary);
   margin-top: auto;
+}
+
+.shelf-action-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.poem-modal {
+  max-width: 560px;
+}
+
+.poem-modal-author {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.poem-stanza-box {
+  padding: 1.45rem 1.6rem;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at top right, var(--accent-glow), transparent 65%),
+    var(--bg-chip-neutral);
+  border: 1px solid var(--border-subtle);
+}
+
+.poem-stanza-text {
+  white-space: pre-line;
+  font-size: 1rem;
+  line-height: 1.95;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
 }
 
 /* ==========================================================================
@@ -1735,6 +1894,16 @@ code,
   .hero-ref-banner {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .timeline-edu-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .timeline-edu-links {
+    justify-content: flex-start;
   }
 
   .section {

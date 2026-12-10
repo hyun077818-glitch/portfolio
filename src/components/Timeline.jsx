@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Award, Flag, GraduationCap, MapPin, Target } from 'lucide-react';
+import { ArrowUpRight, Award, Flag, GraduationCap, MapPin, Target } from 'lucide-react';
 
 export default function Timeline({ journey }) {
   const [activeTab, setActiveTab] = useState('education');
@@ -42,17 +42,38 @@ export default function Timeline({ journey }) {
                     <span>{edu.place}</span>
                   </span>
                 </div>
-                <h3 className="timeline-title">{edu.title}</h3>
-                <p className="timeline-detail">{edu.detail}</p>
-                {edu.tags && (
-                  <div className="tag-cluster">
-                    {edu.tags.map((t) => (
-                      <span key={t} className="tech-chip">
-                        {t}
-                      </span>
-                    ))}
+                <div className="timeline-edu-body">
+                  <div className="timeline-edu-main">
+                    <h3 className="timeline-title">{edu.title}</h3>
+                    <p className="timeline-detail">{edu.detail}</p>
+                    {edu.tags && (
+                      <div className="tag-cluster">
+                        {edu.tags.map((t) => (
+                          <span key={t} className="tech-chip">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                )}
+
+                  {edu.links && edu.links.length > 0 && (
+                    <div className="timeline-edu-links">
+                      {edu.links.map((lnk) => (
+                        <a
+                          key={lnk.label}
+                          href={lnk.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="edu-link-btn"
+                        >
+                          <span>{lnk.label}</span>
+                          <ArrowUpRight size={14} />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </article>
             ))}
           </div>
