@@ -12,11 +12,15 @@
 export const sharedData = {
   emails: [
     {
-      label: 'Primary (Gmail)',
+      key: 'primary',
+      labelKo: '메인 이메일',
+      labelEn: 'Primary (Gmail)',
       address: 'altime1201@gmail.com',
     },
     {
-      label: 'Secondary (Outlook)',
+      key: 'secondary',
+      labelKo: '보조 이메일',
+      labelEn: 'Secondary (Outlook)',
       address: 'hbcnofpskvyiu@outlook.kr',
     },
   ],
@@ -43,8 +47,10 @@ export const sharedData = {
 export const portfolioData = {
   ko: {
     meta: {
+      pageTitle: '김대현 — 포트폴리오',
+      brandName: '김대현',
       langLabel: 'KO',
-      switchLangTitle: '영어로 전환 (Switch to English)',
+      switchLangTitle: '영어로 전환',
       themeDarkLabel: '다크 모드',
       themeLightLabel: '라이트 모드',
       cmdHint: '빠른 메뉴',
@@ -61,11 +67,10 @@ export const portfolioData = {
       badge: 'EMBEDDED · 3D MODELING · DRONE',
       greeting: '안녕하세요, 끝까지 책임지는 메이커',
       name: '김대현',
-      englishName: 'Diego',
       affiliation: '한림대학교 소프트웨어·AI계열 (1학년)',
       majors: [
         { type: '주전공 (2학년~)', name: '스마트IoT전공' },
-        { type: '복수전공 (2학년~)', name: '디지털인문예술전공 (DIGITAL ARTS & HUMANITIES)' },
+        { type: '복수전공 (2학년~)', name: '디지털인문예술전공' },
       ],
       summary:
         '3D 모델링 기반의 임베디드 하드웨어와 드론 시스템을 지향하며, 데이터와 기술을 입체적으로 연결하는 엔지니어로 성장하고 있습니다.',
@@ -83,18 +88,18 @@ export const portfolioData = {
       mottoSub: 'Respect first. Ethics always. Finish strong.',
       quoteCaption: 'RESPECTED QUOTE',
       profileFacts: [
-        { label: '이름', value: '김대현 (Diego)' },
+        { label: '이름', value: '김대현' },
         { label: '출신 · 거주', value: '평택 출생 → 8세 삼척 이주 → 춘천 (한림대)' },
         { label: '현재 소속', value: '한림대학교 소프트웨어·AI계열 1학년 2학기 (2026~)' },
         { label: '전공 트랙', value: '주전공 스마트IoT · 복수전공 디지털인문예술' },
-        { label: '관심 분야', value: '임베디드 시스템 · 3D 모델링 · 드론(UAV)' },
+        { label: '관심 분야', value: '임베디드 시스템 · 3D 모델링 · 드론(UAV, FPV)' },
         { label: '향후 계획', value: '2030 ROTC 임관 예정' },
       ],
       storyTitle: '걸어온 이야기',
       storyParagraphs: [
         '중학교 시절 진로를 정해야 한다는 아버지의 권유로 처음 미래를 진지하게 고민했습니다. 가장 좋아하던 예체능은 현실적인 비용을 고려해 스스로 내려놓았고, 대신 초등학교 5학년 아두이노 수업과 6학년 방과후 컴퓨터활용·엔트리 기억을 떠올려 코딩을 시작했습니다.',
-        '중학교 2학년 후반, 지역에 아두이노와 3D 모델링 융합 코딩학원이 생기면서 약 1년 반 동안 C++ 기반 하드웨어와 3D 설계 프로젝트를 여러 차례 경험했습니다. 고1 초반 학원이 문을 닫은 뒤에도 시골 인문계 고등학교(삼일고)에서 멈추지 않고 쌍방향 공동교육과정과 프로그래밍·드론 동아리 활동을 통해 스스로 배움을 이어갔습니다.',
-        '한림대학교 소프트웨어·AI계열 진학 후 「생성형AI와 지역문화데이터」 수업을 수강하며 AI 기반 데이터 분석에 깊은 흥미와 적성을 발견했고, 이를 계기로 주전공 스마트IoT전공과 더불어 디지털인문예술전공(DIGITAL ARTS & HUMANITIES)을 복수전공으로 선택했습니다.',
+        '중학교 2학년 후반, 지역에 아두이노와 3D 모델링 융합 코딩학원이 생기면서 약 1년 반 동안 C++ 기반 하드웨어와 3D 설계 프로젝트를 여러 차례 경험했습니다. 고1 초반 학원이 문을 닫은 뒤에도 인문계 고등학교(삼일고)에서 멈추지 않고 쌍방향 공동교육과정과 프로그래밍·드론 동아리 활동을 통해 스스로 배움을 이어갔습니다.',
+        '한림대학교 소프트웨어·AI계열 진학 후에는 중고등 시절부터 이어온 하드웨어·드론에 대한 관심을 바탕으로 스마트IoT전공을 주전공으로 정했습니다. 이후 「생성형AI와 지역문화데이터」 수업을 수강하며 AI 기반 데이터 분석에 깊은 흥미와 적성을 발견했고, 이를 계기로 디지털인문예술전공을 복수전공으로 선택했습니다.',
       ],
       majorsCard: {
         tag: 'ACADEMIC TRACK',
@@ -104,24 +109,24 @@ export const portfolioData = {
           {
             badge: '1학년 소속',
             name: '소프트웨어·AI계열',
-            detail: 'Python, JavaScript, Java 및 생성형 AI 데이터 분석 기초 확립',
+            detail: '프로그래밍·정보과학·AI 공통 기초를 다지고 진로에 맞춰 세부 전공 트랙을 설계하는 교육과정',
           },
           {
             badge: '주전공',
             name: '스마트IoT전공',
-            detail: '임베디드 시스템, 3D 모델링 융합 하드웨어 및 드론 기술 심화',
+            detail: '센서·임베디드 시스템 설계와 IoT 유무선 통신·네트워크·보안 트랙을 아우르는 공학 교육과정',
           },
           {
             badge: '복수전공',
-            name: '디지털인문예술전공 (DIGITAL ARTS & HUMANITIES)',
-            detail: '생성형 AI와 텍스트·문화 데이터 분석을 통한 다각적 인사이트 도출',
+            name: '디지털인문예술전공',
+            detail: '인문학적 통찰에 AI·디지털인문학, 미래융합디자인, 문화예술콘텐츠 트랙을 결합한 융합 교육과정',
           },
         ],
       },
       hobbiesCard: {
-        tag: 'PERSONAL INTERESTS (전공 외 취미)',
+        tag: 'PERSONAL INTERESTS',
         title: '취미와 개인적 관심사',
-        mbti: 'ESTJ (T 성향 뚜렷 · S/N은 약 50:50 유연 전환)',
+        mbti: 'ESTJ (F/T · S/N은 약 50:50 유연 전환)',
         groups: [
           {
             category: '스포츠',
@@ -140,8 +145,19 @@ export const portfolioData = {
     },
     projects: {
       sectionTag: '02 / PROJECTS',
-      title: '실제로 구축하고 전시한 결과물',
-      subtitle: '앞으로 임베디드·드론·소프트웨어 프로젝트가 계속 추가될 아카이브입니다.',
+      title: '실구축한 결과물',
+      subtitle: '앞으로의 프로젝트가 계속 추가될 아카이브입니다.',
+      filters: [
+        { id: 'all', label: '전체' },
+        { id: 'exhibited', label: '출품작' },
+        { id: 'awarded', label: '수상작' },
+      ],
+      emptyFilterTitle: '아직 등록된 항목이 없습니다',
+      emptyFilterDesc: '앞으로 추가될 프로젝트와 성과가 이곳에 아카이빙됩니다.',
+      teamLabel: '팀 구성',
+      roleLabel: '담당 역할',
+      contributionsTitle: '주요 역할 및 기여',
+      takeawayTitle: '성과 및 배운 점',
       viewDetail: '상세 케이스 스터디',
       visitLive: '사이트 바로가기',
       closeModal: '닫기',
@@ -149,6 +165,8 @@ export const portfolioData = {
         {
           id: 'rnb-atlas',
           featured: true,
+          // 필터 구분: 일반 실구축 프로젝트는 [], 출품작은 ['exhibited'], 수상작은 ['awarded'], 출품+수상작은 ['exhibited', 'awarded']
+          filterTypes: ['exhibited'],
           period: '2026.09 – 2026.12 (2026-2학기)',
           category: 'AI & Cultural Data Analysis Web',
           exhibitionBadge: '디지털인문예술전공 전시회 출품작',
@@ -165,7 +183,7 @@ export const portfolioData = {
           ],
           techStack: [
             'TF-IDF',
-            '감정분석 (Sentiment)',
+            '감정분석',
             '네트워크 분석',
             '토픽 모델링',
             'Codex (6.1sol · 6.1astra)',
@@ -180,16 +198,17 @@ export const portfolioData = {
             '완성된 웹 결과물로 한림대학교 디지털인문예술전공 전시회 참가',
           ],
           takeaway:
-            'AI를 단순 보조가 아닌 정교한 데이터 분석 파트너로 활용하는 역량을 실전에서 증명했으며, 이 프로젝트의 즐거움과 적성을 계기로 디지털인문예술전공(DIGITAL ARTS & HUMANITIES) 복수전공을 결정했습니다.',
+            'AI를 단순 보조가 아닌 정교한 데이터 분석 파트너로 활용하는 역량을 실전에서 증명했으며, 이 프로젝트의 즐거움과 적성을 계기로 디지털인문예술전공 복수전공을 결정했습니다.',
         },
         /*
          * [새 프로젝트 추가 템플릿]
          * 나중에 새 프로젝트가 생기면 위 객체를 복사해 아래에 붙여넣고 내용만 바꾸면 자동으로 카드가 추가됩니다!
+         * filterTypes 예시: 일반 프로젝트 [], 출품작 ['exhibited'], 수상작 ['awarded'], 출품+수상 ['exhibited', 'awarded']
          */
       ],
-      nextSlotTitle: 'Next Project in Progress',
+      nextSlotTitle: '다음 프로젝트 준비 중',
       nextSlotDesc:
-        '임베디드 하드웨어, 3D 모델링, 드론 및 Java/C++ 기반의 다음 프로젝트가 이곳에 업데이트될 예정입니다.',
+        '앞으로 진행할 다양한 실구축 프로젝트가 이곳에 계속 업데이트될 예정입니다.',
     },
     skills: {
       sectionTag: '03 / SKILLS & TOOLS',
@@ -217,7 +236,7 @@ export const portfolioData = {
           desc: '코딩 입문 언어로 3D 모델링이 결합된 하드웨어·임베디드 프로젝트를 여러 차례 수행했으며, 향후 주력 언어로 다시 확립할 예정입니다.',
         },
         {
-          name: '3D Design (SolidWorks)',
+          name: '3D Design',
           level: 'experienced',
           levelBadge: '모델링 경험',
           period: '임베디드 · 하드웨어 설계',
@@ -252,7 +271,7 @@ export const portfolioData = {
           desc: '대학 「창의코딩-모두의자바」 수강과 함께 객체지향 기초를 다지고 있으며, C++와 함께 핵심 주력 언어로 확립하는 것이 목표입니다.',
         },
       ],
-      toolsTitle: '협업 및 설계 환경 (Tools & Workflow)',
+      toolsTitle: '협업 및 설계 환경',
       tools: [
         { name: 'SolidWorks', role: '3D CAD Modeling' },
         { name: 'GitHub', role: 'Version Control' },
@@ -276,7 +295,7 @@ export const portfolioData = {
           title: '한림대학교 소프트웨어·AI계열 (1학년 2학기)',
           place: '강원도 춘천',
           detail:
-            '2학년 진급 전공 확정 — 주전공: 스마트IoT전공 / 복수전공: 디지털인문예술전공 (DIGITAL ARTS & HUMANITIES)',
+            '2학년 진급 전공 확정 — 주전공: 스마트IoT전공 / 복수전공: 디지털인문예술전공',
           tags: ['파이썬프로그래밍', 'AI프로젝트입문-융합(JS)', '창의코딩-모두의자바', '생성형AI와 지역문화데이터'],
         },
         {
@@ -284,7 +303,7 @@ export const portfolioData = {
           title: '삼일고등학교',
           place: '강원도 삼척',
           detail:
-            '시골 인문계 환경에서 쌍방향 공동교육과정을 직접 신청해 프로그래밍(C), 컴퓨터시스템일반, 인공지능수학을 이수. 공학 기초 과학 이수(물리학 II 97 · 화학 II 81).',
+            '인문계 고등학교 환경에서 쌍방향 공동교육과정을 직접 신청해 프로그래밍(C), 컴퓨터시스템일반, 인공지능수학을 이수. 공학 기초 과학 이수(물리학 II 97 · 화학 II 81).',
           tags: ['프로그래밍(C)', '컴퓨터시스템일반', '인공지능수학', '물리학 II (97)'],
         },
         {
@@ -338,7 +357,7 @@ export const portfolioData = {
             note: '현재 1종 자격 취득을 위해 직접 비용 저축 및 준비 중',
           },
           {
-            name: 'ITQ 파워포인트 (PPT)',
+            name: 'ITQ 파워포인트',
             category: 'OA · 문서 작성',
             note: '발표 및 시각화 자료 구성',
           },
@@ -368,7 +387,7 @@ export const portfolioData = {
           {
             step: '2030 MILESTONE',
             title: '2030 ROTC 장교 임관 예정',
-            desc: '책임감과 리더십을 바탕으로 2030년 학군사관(ROTC) 임관 목표',
+            desc: '책임감과 리더십을 바탕으로 2030년 학군사관 임관 목표',
           },
         ],
       },
@@ -380,7 +399,7 @@ export const portfolioData = {
       items: [
         {
           type: 'BOOK · SOFTWARE CRAFT',
-          title: 'Clean Code (클린 코드)',
+          title: '클린 코드',
           creator: 'Robert C. Martin',
           note: '돌아가는 코드를 넘어, 읽히고 책임질 수 있는 깔끔한 구조를 고민하게 해준 책.',
         },
@@ -432,6 +451,7 @@ export const portfolioData = {
           desc: '코드 저장소 계정',
         },
       ],
+      footerName: '김대현',
       footerNote: 'Designed & Built as a Living Portfolio · Continuously Evolving.',
     },
     commandPalette: {
@@ -443,7 +463,7 @@ export const portfolioData = {
       },
       actions: {
         toggleTheme: '다크 / 라이트 테마 전환',
-        toggleLang: '영어로 언어 전환 (Switch to English)',
+        toggleLang: '영어로 언어 전환',
         copyPrimaryEmail: '메인 이메일 복사 (altime1201@gmail.com)',
         openRnb: 'R&B ATLAS 사이트 열기',
       },
@@ -452,8 +472,10 @@ export const portfolioData = {
 
   en: {
     meta: {
+      pageTitle: 'Diego — Portfolio',
+      brandName: 'Diego',
       langLabel: 'EN',
-      switchLangTitle: '한국어로 전환 (Switch to Korean)',
+      switchLangTitle: 'Switch to Korean',
       themeDarkLabel: 'Dark Mode',
       themeLightLabel: 'Light Mode',
       cmdHint: 'Quick Menu',
@@ -470,7 +492,6 @@ export const portfolioData = {
       badge: 'EMBEDDED · 3D MODELING · DRONE',
       greeting: 'Hello, I am a maker who finishes strong —',
       name: 'Diego',
-      englishName: 'Daehyun Kim',
       affiliation: 'Hallym University · Division of Software & AI (Freshman)',
       majors: [
         { type: 'Primary Major (Sophomore~)', name: 'Smart IoT' },
@@ -492,18 +513,18 @@ export const portfolioData = {
       mottoSub: '존중은 기본, 윤리는 중심, 책임은 끝까지.',
       quoteCaption: 'RESPECTED QUOTE',
       profileFacts: [
-        { label: 'Name', value: 'Daehyun Kim (Diego)' },
+        { label: 'Name', value: 'Diego' },
         { label: 'Roots & Base', value: 'Born in Pyeongtaek → Raised in Samcheok → Chuncheon' },
         { label: 'Affiliation', value: 'Hallym Univ. · Division of Software & AI (Freshman, 2026~)' },
         { label: 'Major Track', value: 'Smart IoT + DIGITAL ARTS & HUMANITIES' },
-        { label: 'Focus Areas', value: 'Embedded Systems · 3D CAD Modeling · Drones (UAV)' },
+        { label: 'Focus Areas', value: 'Embedded Systems · 3D CAD Modeling · Drones (UAV, FPV)' },
         { label: 'Milestone', value: 'Expected ROTC Commissioning in 2030' },
       ],
       storyTitle: 'My Story',
       storyParagraphs: [
         'In middle school, encouraged by my father to choose a clear path early, I thought seriously about what I could commit to. Although arts and sports were what I loved most, I set them aside as a career due to practical costs—and instead recalled a 5th-grade Arduino class and 6th-grade Entry computing sessions to begin learning code.',
-        'Late in 8th grade, an Arduino and 3D-modeling academy opened in my town. For a year and a half, I built multiple C++ hardware projects combined with 3D design. Even after the academy closed early in 10th grade, I kept pushing forward on my own at a rural academic high school (Samil High School) through inter-school joint computing courses, programming mentorship, and drone club training.',
-        'After entering Hallym University’s Division of Software & AI, taking "Generative AI & Local Cultural Data" sparked a strong passion for AI-driven data analytics—leading me to pair my primary Smart IoT major with a double major in DIGITAL ARTS & HUMANITIES.',
+        'Late in 8th grade, an Arduino and 3D-modeling academy opened in my town. For a year and a half, I built multiple C++ hardware projects combined with 3D design. Even after the academy closed early in 10th grade, I kept pushing forward on my own at an academic high school (Samil High School) through inter-school joint computing courses, programming mentorship, and drone club training.',
+        'After entering Hallym University’s Division of Software & AI, I chose Smart IoT as my primary major, continuing the hardware and drone interests I had built since middle and high school. Later, taking "Generative AI & Local Cultural Data" sparked a strong passion and aptitude for AI-driven data analytics, which led me to choose DIGITAL ARTS & HUMANITIES as my double major.',
       ],
       majorsCard: {
         tag: 'ACADEMIC TRACK',
@@ -513,24 +534,24 @@ export const portfolioData = {
           {
             badge: 'Freshman Division',
             name: 'Division of Software & AI',
-            detail: 'Foundations in Python, JavaScript, Java, and generative AI workflows',
+            detail: 'Common SW, computing, and AI foundations in freshman year, followed by flexible major track design',
           },
           {
             badge: 'Primary Major',
             name: 'Smart IoT',
-            detail: 'Embedded hardware systems, 3D-modeled physical structures, and drone engineering',
+            detail: 'Engineering curriculum spanning Embedded H/W·S/W Systems and IoT Communication & Security tracks',
           },
           {
             badge: 'Double Major',
             name: 'DIGITAL ARTS & HUMANITIES',
-            detail: 'Cultural & text data analytics powered by generative AI and computational methods',
+            detail: 'Interdisciplinary curriculum uniting humanistic insight with AI Digital Humanities, Design, and Media tracks',
           },
         ],
       },
       hobbiesCard: {
-        tag: 'PERSONAL INTERESTS (Beyond Academics)',
+        tag: 'PERSONAL INTERESTS',
         title: 'Hobbies & Off-Screen Life',
-        mbti: 'ESTJ (Clear T preference · Balanced ~50/50 S & N)',
+        mbti: 'ESTJ (F/T & S/N ~50:50 flexible balance)',
         groups: [
           {
             category: 'Sports',
@@ -549,8 +570,19 @@ export const portfolioData = {
     },
     projects: {
       sectionTag: '02 / PROJECTS',
-      title: 'Shipped & Exhibited Work',
-      subtitle: 'A living archive that will continue expanding with embedded, drone, and software builds.',
+      title: 'Built & Shipped Work',
+      subtitle: 'A living archive where future projects will continue to be added.',
+      filters: [
+        { id: 'all', label: 'All' },
+        { id: 'exhibited', label: 'Exhibited' },
+        { id: 'awarded', label: 'Awards' },
+      ],
+      emptyFilterTitle: 'No Projects in This Category Yet',
+      emptyFilterDesc: 'Upcoming builds and milestones will be archived here.',
+      teamLabel: 'Team',
+      roleLabel: 'Role',
+      contributionsTitle: 'Key Contributions',
+      takeawayTitle: 'Impact & Takeaway',
       viewDetail: 'Case Study',
       visitLive: 'Live Website',
       closeModal: 'Close',
@@ -558,6 +590,7 @@ export const portfolioData = {
         {
           id: 'rnb-atlas',
           featured: true,
+          filterTypes: ['exhibited'],
           period: 'Sep 2026 – Dec 2026 (Fall Semester)',
           category: 'AI & Cultural Data Analysis Web',
           exhibitionBadge: 'DIGITAL ARTS & HUMANITIES Exhibition Entry',
@@ -594,7 +627,7 @@ export const portfolioData = {
       ],
       nextSlotTitle: 'Next Project in Progress',
       nextSlotDesc:
-        'Upcoming embedded systems, 3D CAD hardware, drone, and Java/C++ projects will be published here as they ship.',
+        'Upcoming hands-on builds and projects will continue to be published here as they ship.',
     },
     skills: {
       sectionTag: '03 / SKILLS & TOOLS',
@@ -622,7 +655,7 @@ export const portfolioData = {
           desc: 'My first programming language, used across multiple 3D-modeled hardware builds; scheduled for core mastery alongside Java.',
         },
         {
-          name: '3D Design (SolidWorks)',
+          name: '3D Design',
           level: 'experienced',
           levelBadge: 'CAD Experience',
           period: 'Embedded & Structural Design',
@@ -842,6 +875,7 @@ export const portfolioData = {
           desc: 'Code repository account',
         },
       ],
+      footerName: 'Diego',
       footerNote: 'Designed & Built as a Living Portfolio · Continuously Evolving.',
     },
     commandPalette: {

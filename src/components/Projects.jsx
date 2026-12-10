@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Award, CheckCircle2, Layers, PlusCircle, X } from 'lucide-react';
+import { ArrowUpRight, Award, CheckCircle2, FolderOpen, Layers, PlusCircle, X } from 'lucide-react';
 
 /**
  * TiltCard
@@ -44,6 +44,12 @@ function TiltCard({ children, className = '' }) {
 
 export default function Projects({ projects }) {
   const [activeProject, setActiveProject] = useState(null);
+  const [activeFilter, setActiveFilter] = useState('all');
+
+  const filteredItems =
+    activeFilter === 'all'
+      ? projects.items
+      : projects.items.filter((item) => item.filterTypes?.includes(activeFilter));
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -60,12 +66,38 @@ export default function Projects({ projects }) {
       <div className="container">
         <div className="section-header reveal">
           <span className="section-tag">{projects.sectionTag}</span>
-          <h2 className="section-title">{projects.title}</h2>
+          <div className="projects-title-row">
+            <h2 className="section-title">{projects.title}</h2>
+            {projects.filters && (
+              <div
+                className="project-mini-filters"
+                role="tablist"
+                aria-label="Project category filter"
+              >
+                {projects.filters.map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeFilter === f.id}
+                    className={`project-mini-filter-btn ${activeFilter === f.id ? 'active' : ''}`}
+                    onClick={() => setActiveFilter(f.id)}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           <p className="section-subtitle">{projects.subtitle}</p>
         </div>
 
-        <div className="projects-grid reveal">
-          {projects.items.map((proj) => (
+        <div
+          className={`projects-grid reveal ${
+            filteredItems.length >= 2 ? 'projects-grid-multi' : ''
+          }`}
+        >
+          {filteredItems.map((proj) => (
             <TiltCard key={proj.id} className="card project-featured-card">
               <div className="project-top-meta">
                 <span className="project-period">{proj.period}</span>
@@ -94,10 +126,10 @@ export default function Projects({ projects }) {
 
               <div className="project-role-box">
                 <p>
-                  <strong>Team:</strong> {proj.team}
+                  <strong>{projects.teamLabel}:</strong> {proj.team}
                 </p>
                 <p>
-                  <strong>Role:</strong> {proj.role}
+                  <strong>{projects.roleLabel}:</strong> {proj.role}
                 </p>
               </div>
 
@@ -134,15 +166,27 @@ export default function Projects({ projects }) {
             </TiltCard>
           ))}
 
-          {/* 성장형 포트폴리오 확장 슬롯 안내 카드 */}
-          <article className="card project-next-slot">
-            <div className="next-slot-icon">
-              <PlusCircle size={24} />
-            </div>
-            <h3 className="next-slot-title">{projects.nextSlotTitle}</h3>
-            <p className="next-slot-desc">{projects.nextSlotDesc}</p>
-            <code className="next-slot-code">src/data/portfolioData.js</code>
-          </article>
+          {filteredItems.length === 0 && (
+            <article className="card project-empty-state fade-in">
+              <div className="next-slot-icon">
+                <FolderOpen size={22} />
+              </div>
+              <h3 className="next-slot-title">{projects.emptyFilterTitle}</h3>
+              <p className="next-slot-desc">{projects.emptyFilterDesc}</p>
+            </article>
+          )}
+
+          {/* 성장형 포트폴리오 확장 슬롯 안내 카드 (전체 보기 시 표시) */}
+          {activeFilter === 'all' && (
+            <article className="card project-next-slot">
+              <div className="next-slot-icon">
+                <PlusCircle size={24} />
+              </div>
+              <h3 className="next-slot-title">{projects.nextSlotTitle}</h3>
+              <p className="next-slot-desc">{projects.nextSlotDesc}</p>
+              <code className="next-slot-code">src/data/portfolioData.js</code>
+            </article>
+          )}
         </div>
       </div>
 
@@ -184,7 +228,7 @@ export default function Projects({ projects }) {
               </div>
 
               <div className="modal-section">
-                <h4 className="modal-subtitle">Key Contributions</h4>
+                <h4 className="modal-subtitle">{projects.contributionsTitle}</h4>
                 <ul className="modal-list">
                   {activeProject.contributions.map((item, idx) => (
                     <li key={idx}>
@@ -196,7 +240,7 @@ export default function Projects({ projects }) {
               </div>
 
               <div className="modal-section">
-                <h4 className="modal-subtitle">Impact & Takeaway</h4>
+                <h4 className="modal-subtitle">{projects.takeawayTitle}</h4>
                 <p className="modal-takeaway">{activeProject.takeaway}</p>
               </div>
 

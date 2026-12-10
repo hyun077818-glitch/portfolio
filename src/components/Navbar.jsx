@@ -37,8 +37,7 @@ export default function Navbar({ navItems, lang, onToggleLang, meta }) {
       <div className="container navbar-inner">
         <a href="#top" className="brand-logo" onClick={() => setMobileOpen(false)}>
           <span className="brand-dot" aria-hidden="true" />
-          <span className="brand-main">DIEGO</span>
-          <span className="brand-sub">// 김대현</span>
+          <span className="brand-main">{meta.brandName}</span>
         </a>
 
         <nav className="nav-links-desktop" aria-label="Primary navigation">

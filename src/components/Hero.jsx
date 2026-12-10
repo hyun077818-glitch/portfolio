@@ -24,7 +24,9 @@ export default function Hero({ hero, theme }) {
 
           <h1 className="hero-title">
             <span className="hero-name-primary">{hero.name}</span>
-            <span className="hero-name-secondary">{hero.englishName}</span>
+            {hero.englishName && (
+              <span className="hero-name-secondary">{hero.englishName}</span>
+            )}
           </h1>
 
           <p className="hero-affiliation">{hero.affiliation}</p>

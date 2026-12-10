@@ -1,6 +1,6 @@
-# 김대현 (Diego) — Interactive Portfolio
+# 김대현 / Diego — Interactive Portfolio
 
-한림대학교 소프트웨어·AI계열 (주전공: 스마트IoT전공 / 복수전공: 디지털인문예술전공 `DIGITAL ARTS & HUMANITIES`) 포트폴리오 웹사이트입니다.
+한림대학교 소프트웨어·AI계열 (주전공: 스마트IoT전공 / 복수전공: 디지털인문예술전공) 포트폴리오 웹사이트입니다.
 
 ## 주요 특징
 - **인터랙티브 3D 히어로 (Three.js)**: 마우스 커서와 스크롤에 반응하는 3D CAD 와이어프레임 & 드론 자이로 짐벌 코어
@@ -18,7 +18,7 @@ npm run dev
 ## 내용 수정 방법
 1. `src/data/portfolioData.js` 파일을 엽니다.
 2. **GitHub 링크 연결**: `sharedData.socials.githubUrl`에 본인 GitHub 프로필 주소(예: `'https://github.com/아이디'`)를 입력하면 즉시 외부 링크로 활성화됩니다.
-3. **새 프로젝트 추가**: `portfolioData.ko.projects.items`와 `portfolioData.en.projects.items` 배열에 새 객체를 추가하면 자동으로 카드와 상세 모달이 생성됩니다.
+3. **새 프로젝트 추가**: `portfolioData.ko.projects.items`와 `portfolioData.en.projects.items` 배열에 새 객체를 추가하면 자동으로 카드와 상세 모달이 생성됩니다. (`filterTypes` 배열에 일반 프로젝트는 `[]`, 출품작은 `['exhibited']`, 수상작은 `['awarded']`, 출품 및 수상작은 `['exhibited', 'awarded']`를 지정하면 상단 소형 필터와 자동 연동됩니다.)
 
 ## Vercel 배포 방법
 1. 이 폴더를 GitHub 저장소에 Push합니다.

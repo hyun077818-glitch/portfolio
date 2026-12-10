@@ -36,10 +36,13 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
-  // HTML lang 속성 동기화
+  // HTML lang 속성 및 문서 타이틀 동기화
   useEffect(() => {
     document.documentElement.setAttribute('lang', lang);
-  }, [lang]);
+    if (content.meta?.pageTitle) {
+      document.title = content.meta.pageTitle;
+    }
+  }, [lang, content.meta]);
 
   // 사용자가 수동으로 고정하지 않은 경우 브라우저/OS 다크모드 변경 실시간 반영
   useEffect(() => {
@@ -140,6 +143,7 @@ export default function App() {
         <Shelf shelf={content.shelf} />
         <Contact
           contact={content.contact}
+          lang={lang}
           copiedEmail={copiedEmail}
           onCopyEmail={handleCopyEmail}
         />

@@ -1,7 +1,7 @@
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { sharedData } from '../data/portfolioData';
 
-export default function Contact({ contact, copiedEmail, onCopyEmail }) {
+export default function Contact({ contact, lang, copiedEmail, onCopyEmail }) {
   const resolveUrl = (key) => {
     if (key === 'blog') return sharedData.socials.blog;
     if (key === 'instagramMain') return sharedData.socials.instagramMain;
@@ -33,7 +33,7 @@ export default function Contact({ contact, copiedEmail, onCopyEmail }) {
                 <div className="email-card-left">
                   <span className="email-label">
                     <Mail size={13} />
-                    <span>{email.label}</span>
+                    <span>{lang === 'ko' ? email.labelKo : email.labelEn}</span>
                   </span>
                   <strong className="email-address">{email.address}</strong>
                 </div>
@@ -95,7 +95,7 @@ export default function Contact({ contact, copiedEmail, onCopyEmail }) {
 
         <footer className="site-footer">
           <p className="footer-brand">
-            <strong>김대현 (Diego)</strong> · Respect first. Ethics always. Finish strong.
+            <strong>{contact.footerName}</strong> · Respect first. Ethics always. Finish strong.
           </p>
           <p className="footer-sub">{contact.footerNote}</p>
         </footer>
