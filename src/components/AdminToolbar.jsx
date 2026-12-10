@@ -1,5 +1,4 @@
 import { Eye, Loader2, Lock, LogIn, LogOut, Pencil, RotateCcw, Save, ShieldAlert, X } from 'lucide-react';
-import { ADMIN_EMAIL } from '../lib/firebase';
 
 export default function AdminToolbar({
   visible,
@@ -35,12 +34,18 @@ export default function AdminToolbar({
                 {authError ? (
                   <span className="admin-error-inline">
                     <ShieldAlert size={14} />
-                    <span>{authError}</span>
+                    <span>
+                      {authError === 'unauthorized'
+                        ? isKo
+                          ? '허용되지 않은 계정입니다. 관리 계정으로만 편집할 수 있습니다.'
+                          : 'This account is not allowed. Only the admin account can edit.'
+                        : authError}
+                    </span>
                   </span>
                 ) : isKo ? (
-                  `관리자 계정(${ADMIN_EMAIL})으로 로그인하면 화면에서 바로 수정할 수 있습니다.`
+                  '관리 계정으로 로그인하면 화면에서 바로 수정할 수 있습니다.'
                 ) : (
-                  `Sign in with the owner account (${ADMIN_EMAIL}) to edit inline.`
+                  'Sign in with the admin account to edit inline.'
                 )}
               </span>
             </div>

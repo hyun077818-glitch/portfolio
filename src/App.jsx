@@ -95,9 +95,7 @@ export default function App() {
         await signOut(auth).catch(() => {});
         setUser(null);
         setIsEditing(false);
-        setAuthError(
-          `허용되지 않은 계정(${fbUser.email})입니다. ${ADMIN_EMAIL} 계정으로만 편집할 수 있습니다.`
-        );
+        setAuthError('unauthorized');
         return;
       }
 
