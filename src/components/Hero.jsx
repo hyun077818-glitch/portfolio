@@ -3,7 +3,14 @@ import HeroCanvas from './HeroCanvas';
 import EditableText from './EditableText';
 import { sharedData } from '../data/portfolioData';
 
-export default function Hero({ hero, shared, theme, isEditing = false, onUpdateHero }) {
+export default function Hero({
+  hero,
+  shared,
+  theme,
+  introBridgeRef,
+  isEditing = false,
+  onUpdateHero,
+}) {
   const scrollTo = (id) => {
     if (isEditing) return;
     const el = document.getElementById(id);
@@ -25,7 +32,7 @@ export default function Hero({ hero, shared, theme, isEditing = false, onUpdateH
 
   return (
     <section id="top" className="hero-section">
-      <HeroCanvas theme={theme} />
+      <HeroCanvas theme={theme} introBridgeRef={introBridgeRef} />
       <div className="hero-gradient-overlay" aria-hidden="true" />
 
       <div className="container hero-content">

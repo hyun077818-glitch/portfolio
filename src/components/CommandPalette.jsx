@@ -6,6 +6,7 @@ import {
   Globe,
   Lock,
   Moon,
+  Play,
   Search,
   Sun,
   X,
@@ -22,6 +23,7 @@ export default function CommandPalette({
   onToggleLang,
   onCopyEmail,
   onOpenPrivateMode,
+  onReplayOpening,
 }) {
   const [query, setQuery] = useState('');
   const inputRef = useRef(null);
@@ -90,6 +92,19 @@ export default function CommandPalette({
         },
       },
       {
+        id: 'act-opening',
+        group: paletteText.groups.actions,
+        label:
+          lang === 'ko'
+            ? '3D CAD 오프닝 인트로 다시 보기'
+            : 'Replay 3D CAD Opening Intro',
+        icon: Play,
+        run: () => {
+          onReplayOpening?.();
+          onClose();
+        },
+      },
+      {
         id: 'act-admin',
         group: paletteText.groups.actions,
         label:
@@ -118,6 +133,7 @@ export default function CommandPalette({
     onToggleTheme,
     onCopyEmail,
     onOpenPrivateMode,
+    onReplayOpening,
     onClose,
   ]);
 

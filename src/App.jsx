@@ -9,6 +9,7 @@ import {
   subscribePortfolioData,
 } from './lib/portfolioService';
 import Navbar from './components/Navbar';
+import OpeningIntro from './components/OpeningIntro';
 import AdminToolbar from './components/AdminToolbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -39,10 +40,35 @@ function checkIsAdminRoute() {
   return path === '/admin' || hash === '#admin' || params.has('admin');
 }
 
+function shouldPlayInitialOpening() {
+  if (typeof window === 'undefined') return false;
+  if (checkIsAdminRoute()) return false;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  try {
+    if (window.sessionStorage.getItem('diego-opening-played') === '1') {
+      return false;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return true;
+}
+
 export default function App() {
   const [lang, setLang] = useState('ko');
   const [theme, setTheme] = useState(getInitialTheme);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [openingRunId, setOpeningRunId] = useState(() => {
+    const play = shouldPlayInitialOpening();
+    return play ? 1 : 0;
+  });
+  const [introStage, setIntroStage] = useState(() =>
+    shouldPlayInitialOpening() ? 'assembling' : 'idle'
+  );
+  const introBridgeRef = useRef({
+    active: shouldPlayInitialOpening(),
+    t: 0,
+  });
   const [toastMsg, setToastMsg] = useState('');
   const [copiedEmail, setCopiedEmail] = useState('');
 
@@ -274,11 +300,48 @@ export default function App() {
     }
   }, []);
 
+  // CAD 조립 구간 동안만 스크롤을 상단에 잠깐 고정해 3D 코어와 도면 축이 정확히 정렬되도록 유지
+  useEffect(() => {
+    if (introStage === 'assembling') {
+      document.documentElement.style.overflow = 'hidden';
+    } else {
+      document.documentElement.style.overflow = '';
+    }
+    return () => {
+      document.documentElement.style.overflow = '';
+    };
+  }, [introStage]);
+
   const handleOpenPrivateMode = useCallback(() => {
+    introBridgeRef.current.active = false;
+    setIntroStage('idle');
+    setOpeningRunId(0);
     setPrivateView(true);
     if (window.location.pathname !== '/admin') {
       window.history.replaceState({}, '', '/admin');
     }
+  }, []);
+
+  const handleOpeningRevealStart = useCallback(() => {
+    setIntroStage('revealing');
+  }, []);
+
+  const handleCompleteOpening = useCallback(() => {
+    try {
+      window.sessionStorage.setItem('diego-opening-played', '1');
+    } catch {
+      // ignore
+    }
+    introBridgeRef.current.active = false;
+    setIntroStage('idle');
+    setOpeningRunId(0);
+  }, []);
+
+  const handleReplayOpening = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    introBridgeRef.current = { active: true, t: 0 };
+    setIntroStage('assembling');
+    setOpeningRunId((prev) => (prev <= 0 ? 2 : prev + 1));
   }, []);
 
   // 클라우드(Public) 저장
@@ -388,8 +451,29 @@ export default function App() {
     [lang]
   );
 
+  const introShellClass =
+    introStage === 'assembling'
+      ? 'is-intro-assembling'
+      : introStage === 'revealing'
+        ? 'is-intro-revealing'
+        : '';
+
   return (
-    <div className={`app-shell ${privateView ? 'has-admin-bar' : ''}`}>
+    <div
+      className={`app-shell ${privateView ? 'has-admin-bar' : ''} ${introShellClass}`}
+    >
+      {openingRunId > 0 && (
+        <OpeningIntro
+          key={openingRunId}
+          active
+          theme={theme}
+          lang={lang}
+          introBridgeRef={introBridgeRef}
+          onRevealStart={handleOpeningRevealStart}
+          onComplete={handleCompleteOpening}
+        />
+      )}
+
       <AdminToolbar
         visible={privateView}
         user={user}
@@ -419,6 +503,7 @@ export default function App() {
           hero={content.hero}
           shared={shared}
           theme={theme}
+          introBridgeRef={introBridgeRef}
           isEditing={activeEditing}
           onUpdateHero={(val) => updateLangSection('hero', val)}
         />
@@ -494,6 +579,7 @@ export default function App() {
         onToggleLang={handleToggleLang}
         onCopyEmail={handleCopyEmail}
         onOpenPrivateMode={handleOpenPrivateMode}
+        onReplayOpening={handleReplayOpening}
       />
     </div>
   );
